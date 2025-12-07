@@ -1,0 +1,119 @@
+MySQL Shell 8.0.43
+
+Copyright (c) 2016, 2025, Oracle and/or its affiliates.
+Oracle is a registered trademark of Oracle Corporation and/or its affiliates.
+Other names may be trademarks of their respective owners.
+
+Type '\help' or '\?' for help; '\quit' to exit.
+ MySQL  JS > \connect root@localhost
+Creating a session to 'root@localhost'
+Fetching schema names for auto-completion... Press ^C to stop.
+Your MySQL connection id is 28 (X protocol)
+Server version: 8.0.43 MySQL Community Server - GPL
+No default schema selected; type \use <schema> to set one.
+ MySQL  localhost:33060+ ssl  JS > \sql
+Switching to SQL mode... Commands end with ;
+Fetching global names for auto-completion... Press ^C to stop.
+ MySQL  localhost:33060+ ssl  SQL > select user,host from mysql.user;
++--------------------+-----------+
+| user               | host      |
++--------------------+-----------+
+| username@localhost | %         |
+| mysql.infoschema   | localhost |
+| mysql.session      | localhost |
+| mysql.sys          | localhost |
+| root               | localhost |
+| user1              | localhost |
+| user2@localhost    | localhost |
+| user4@localhost    | localhost |
+| username1          | localhost |
++--------------------+-----------+
+9 rows in set (0.0013 sec)
+ MySQL  localhost:33060+ ssl  SQL > create user 'user3'@'localhost' identified by '0987'
+                                 -> ;
+Query OK, 0 rows affected (0.0381 sec)
+ MySQL  localhost:33060+ ssl  SQL > show databases
+                                 -> ;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| institute          |
+| management         |
+| mysql              |
+| performance_schema |
+| sys                |
++--------------------+
+6 rows in set (0.0022 sec)
+ MySQL  localhost:33060+ ssl  SQL > use management
+Default schema set to `management`.
+Fetching global names, object names from `management` for auto-completion... Press ^C to stop.
+ MySQL  localhost:33060+ ssl  management  SQL > show tables
+                                             -> ;
++----------------------+
+| Tables_in_management |
++----------------------+
+| student_sheet        |
+| transaction          |
++----------------------+
+2 rows in set (0.0018 sec)
+ MySQL  localhost:33060+ ssl  management  SQL > select * from transaction
+                                             -> ;
++----+--------+-------------+----------+
+| id | Name   | email       | mobile   |
++----+--------+-------------+----------+
+|  1 | Ajay   | a@gmail.com | 11111111 |
+|  2 | saketh | s@gmail.com |   222222 |
+|  3 | siddhu | s@gmail.com |    33333 |
+|  4 | laxman | l@gmail.com |     4444 |
++----+--------+-------------+----------+
+4 rows in set (0.0020 sec)
+ MySQL  localhost:33060+ ssl  management  SQL > grant select on management.transaction to user3@localhost;
+Query OK, 0 rows affected (0.0097 sec)
+ MySQL  localhost:33060+ ssl  management  SQL > revoke select on management.transaction from user3@localhost;
+Query OK, 0 rows affected (0.0040 sec)
+ MySQL  localhost:33060+ ssl  managem
+
+
+
+
+
+
+
+MySQL Shell 8.0.43
+
+Copyright (c) 2016, 2025, Oracle and/or its affiliates.
+Oracle is a registered trademark of Oracle Corporation and/or its affiliates.
+Other names may be trademarks of their respective owners.
+
+Type '\help' or '\?' for help; '\quit' to exit.
+ MySQL  JS > \connect user3@localhost
+Creating a session to 'user3@localhost'
+Please provide the password for 'user3@localhost': ****
+Save password for 'user3@localhost'? [Y]es/[N]o/Ne[v]er (default No): y
+Fetching schema names for auto-completion... Press ^C to stop.
+Your MySQL connection id is 29 (X protocol)
+Server version: 8.0.43 MySQL Community Server - GPL
+No default schema selected; type \use <schema> to set one.
+ MySQL  localhost:33060+ ssl  JS > \sql
+Switching to SQL mode... Commands end with ;
+Fetching global names for auto-completion... Press ^C to stop.
+Error during auto-completion cache update: Access denied; you need (at least one of) the PROCESS privilege(s) for this operation
+ MySQL  localhost:33060+ ssl  SQL > use management
+Default schema set to `management`.
+Fetching global names, object names from `management` for auto-completion... Press ^C to stop.
+Error during auto-completion cache update: Access denied; you need (at least one of) the PROCESS privilege(s) for this operation
+ MySQL  localhost:33060+ ssl  management  SQL > select * from transaction
+                                             -> ;
++----+--------+-------------+----------+
+| id | Name   | email       | mobile   |
++----+--------+-------------+----------+
+|  1 | Ajay   | a@gmail.com | 11111111 |
+|  2 | saketh | s@gmail.com |   222222 |
+|  3 | siddhu | s@gmail.com |    33333 |
+|  4 | laxman | l@gmail.com |     4444 |
++----+--------+-------------+----------+
+4 rows in set (0.0008 sec)
+ MySQL  localhost:33060+ ssl  management  SQL > select * from transaction ;
+ERROR: 1142: SELECT command denied to user 'user3'@'localhost' for table 'transaction'
+ MySQL  localhost:33060+ ssl  management  SQL >
